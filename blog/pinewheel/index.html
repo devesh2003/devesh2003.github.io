@@ -15,21 +15,22 @@
 <h1>Building Pinewheel</h1>
 <p class="lead">What we learned building an AI copilot for penetration testers, from our first prototype in 2023 to a repeatable evaluation environment.</p>
 <div class="meta">Devesh Shah · December 2026 · 5 min read</div>
-<figure><video controls preload="none" poster="assets/demo-poster.jpg" playsinline><source src="https://pinewheel.ai/videos/demo.mp4" type="video/mp4"><a href="https://pinewheel.ai/videos/demo.mp4">Watch the original product walkthrough</a></video><figcaption>The early Pinewheel Copilot product walkthrough.</figcaption></figure>
+<figure><div class="media"><img src="assets/workspace-2025.jpg" alt="Pinewheel's 2025 workspace with AI findings on the left, processes and a connected terminal on the right"></div><figcaption>Pinewheel’s 2025 dashboard, captured during internal testing of our own site. Session identifiers have been redacted.</figcaption></figure>
 
 <h2>Why we started</h2>
 <p>I had spent time doing security research and reporting vulnerabilities to companies. A surprisingly large part of the work was repetitive: keeping track of scan results, switching between tools, connecting findings and writing reports. When LLMs became useful enough to reason over tool output, we started Pinewheel in 2023 to see how much of that workflow we could automate.</p>
 <p>The first product was a chat-based copilot with a cloud terminal and a report editor. The goal was to make an authorized security assessment easier to run and easier to document, while leaving the tester in control of scope and final findings.</p>
-<figure><div class="media"><img src="assets/copilot.jpg" alt="Early Pinewheel dashboard showing the copilot and editable report side by side" loading="lazy"></div><figcaption>Original product mockup from the Pinewheel website.</figcaption></figure>
+
 
 <h2>From a chatbot to an agent system</h2>
-<p>We moved towards a Python service with LangGraph orchestration. A supervisor routed work to specialist agents, and results came back into a shared session. The UI exposed task progress, a terminal, browser interaction, and editable reporting. The later implementation used GPT-4.1 for reconnaissance and fuzzing, o4-mini for the supervisor and answer agent, and GPT-4.1-mini for summarization. We also integrated several other OpenAI and Azure-hosted model options.</p>
+<p>We moved towards a Python service with LangGraph orchestration. A supervisor routed work to specialist agents, and results came back into a shared session. The later dashboard put chat and findings next to a live process list, task list, notes and a connected terminal. It also had scoped sessions, browser interaction, HTTP traffic capture and editable reporting. The later implementation used GPT-4.1 for reconnaissance and fuzzing, o4-mini for the supervisor and answer agent, and GPT-4.1-mini for summarization. We also integrated several other OpenAI and Azure-hosted model options.</p>
 <figure><div class="diagram" role="img" aria-label="Simplified architecture showing a user workspace, model orchestration, agent services and session memory">
 <div class="node accent"><strong>Pinewheel workspace</strong><span>Chat · evidence · reports</span></div><div class="connector">↓</div>
 <div class="node"><strong>Supervisor</strong><span>Model orchestration</span></div><div class="connector">↓</div>
 <div class="triplet"><div class="node"><strong>Specialist agents</strong><span>Task execution</span></div><div class="node"><strong>Session context</strong><span>Findings &amp; memory</span></div><div class="node"><strong>Answer agent</strong><span>Review &amp; reporting</span></div></div></div><figcaption>High-level reconstruction of the agent workflow.</figcaption></figure>
 
-<figure><div class="media"><img src="assets/report.jpg" alt="Pinewheel report editor with scan details" loading="lazy"></div><figcaption>The report editing interface from the early product materials.</figcaption></figure><h2>Memory turned out to be the hard part</h2>
+<figure><div class="media"><img src="assets/agent-trace-2025.jpg" alt="The agent execution timeline with a completed scope check and terminal tool step" loading="lazy"></div><figcaption>July 2025 build. The execution timeline showed a tester what the agent actually did and whether each step completed.</figcaption></figure>
+<figure><div class="media"><img src="assets/scope-2025.jpg" alt="Create Session form specifying authorized domains and IP addresses" loading="lazy" style="width:min(100%,520px);margin:0 auto"></div><figcaption>The scope configuration form in the redesigned dashboard.</figcaption></figure><h2>Memory turned out to be the hard part</h2>
 <p>Our early 2023 experiments used vector retrieval and conversation memory. In 2025 we tried extracting facts and relationships into Neo4j with a custom Graph RAG pipeline, then integrated Graphiti to represent evolving facts across a session. Graphs were useful for representing relationships, but building and retrieving them took work and could introduce more context than an agent needed.</p>
 <p>We explored three rolling-summary strategies stored in MongoDB: prose, graph-like summaries and a hybrid of the two. In one representative episode, hybrid summarization reduced a 4,494-token input to 1,094 tokens (76% fewer tokens). That is a compression measurement, and says nothing by itself about answer quality. We also worked on reducing the delay caused by updating memory after a task.</p>
 <figure><div class="chart"><div class="eyebrow">One session-memory experiment · tokens</div>
@@ -56,7 +57,7 @@
 <h2>What the pilot taught us</h2>
 <p>We ran a private beta with 15 security professionals and spoke to prospective customers. We were building for people who spent hours collecting evidence, repeating tests and turning results into client-ready reports. The product needed to fit that existing workflow. The testing records also made the trade-offs very clear: useful summaries and recommendations could coexist with incomplete evidence, repetitive responses and slow or stalled browser tasks.</p>
 <p>The big lesson was that trust comes from showing the evidence, retaining context, and being explicit about what was actually tested. Those are still the things I think matter most when building agents for security work.</p>
-<div class="separator"></div><p class="footnote">An engineering retrospective based on the project's development history and contemporaneous evaluation notes. Screenshots and the walkthrough are original Pinewheel product materials. The architecture diagram is a simplified reconstruction.</p>
+<div class="separator"></div><p class="footnote">An engineering retrospective based on the project's development history and contemporaneous evaluation notes. Screenshots are from Pinewheel’s July 2025 product testing records, cross-checked against the later 2025 product deck. The architecture diagram is a simplified reconstruction.</p>
 <p><a href="/#blog">← All posts</a></p>
 </article></main>
 <footer><span>© 2026 Devesh Shah</span><a href="/">Portfolio</a></footer>
