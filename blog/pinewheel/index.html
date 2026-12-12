@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Pinewheel — Devesh Shah</title>
+<meta name="description" content="Lessons from building Pinewheel's AI-powered security testing copilot.">
+<style>
+*{box-sizing:border-box}:root{--ink:#20211e;--muted:#595a55;--paper:#faf9f5;--line:#dadad2;--accent:#bd420e}body{margin:0 auto;width:min(1080px,88%);background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--accent)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);height:88px}nav{display:flex;gap:24px;font-size:15px}.logo{font:bold 30px Georgia,serif;letter-spacing:-3px}.logo b{color:var(--accent)}article{max-width:740px;margin:58px auto 80px}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.12}h1{font-size:clamp(48px,7vw,78px);margin:14px 0 20px}h2{font-size:34px;margin:45px 0 12px}p{margin:0 0 15px}article p{font-size:17px}article .lead{font-size:21px;line-height:1.45;color:var(--muted);letter-spacing:-.02em}.eyebrow,.meta{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:.08em;text-transform:uppercase}.meta{margin-top:22px}.meta a{border-bottom:1px solid var(--line)}figure{margin:28px 0}figcaption{font-size:13px;color:var(--muted);margin-top:9px}video,img{width:100%;display:block;border-radius:10px}video{aspect-ratio:16/9;background:#151617}figure .media{border:1px solid var(--line);border-radius:12px;background:#f0efe9;padding:12px}.diagram{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;background:#f3f2ed}.triplet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.node{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;text-align:center}.node strong{display:block;font-size:15px;line-height:1.35}.node span{display:block;font-size:12px;color:var(--muted);margin-top:4px}.accent{border-color:#d97a50;background:#fbebe0}.connector{text-align:center;font-size:17px;color:var(--muted);line-height:1}.chart{border:1px solid var(--line);padding:20px;border-radius:12px;margin:24px 0}.barline{display:grid;grid-template-columns:132px 1fr 60px;gap:12px;align-items:center;margin:12px 0;font-size:13px}.track{background:#e8e5df;border-radius:4px;height:12px}.fill{height:100%;background:#9a9c93;border-radius:4px}.fill.highlight{background:#e74c19}.value{text-align:right;font-variant-numeric:tabular-nums}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:16px 14px}.stat strong{display:block;font:38px/1.1 Georgia,serif;letter-spacing:-.05em}.stat span{font-size:13px;color:var(--muted);display:block;margin-top:8px}.footnote{font-size:13px!important;color:var(--muted)}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photo-grid img{height:100%;object-fit:contain}.separator{height:1px;background:var(--line);margin:30px 0}footer{border:0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}@media(max-width:650px){header{height:70px}nav{gap:15px;font-size:14px}article{margin:35px 0 55px}h2{font-size:30px}article p{font-size:16px}.statgrid{gap:6px}.stat{padding:12px 8px}.stat strong{font-size:28px}.stat span{font-size:12px}.diagram{padding:10px}.triplet{gap:5px}.node{padding:9px 5px}.node strong{font-size:12px}.node span{font-size:11px}.barline{grid-template-columns:99px 1fr 46px;gap:6px}.photo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/" aria-label="Devesh Shah home">DS<b>.</b></a><nav><a href="/#work">Work</a><a href="/#blog">Blog</a><a href="/#experience">Experience</a></nav></header>
+<main><article>
+<div class="eyebrow">Engineering notes · Pinewheel Labs</div>
+<h1>Building Pinewheel</h1>
+<p class="lead">What we learned building an AI copilot for penetration testers, from our first prototype in 2023 to a repeatable evaluation environment.</p>
+<div class="meta">Devesh Shah · December 2026 · 5 min read</div>
+<figure><video controls preload="none" poster="assets/demo-poster.jpg" playsinline><source src="https://pinewheel.ai/videos/demo.mp4" type="video/mp4"><a href="https://pinewheel.ai/videos/demo.mp4">Watch the original product walkthrough</a></video><figcaption>The early Pinewheel Copilot product walkthrough.</figcaption></figure>
+
+<h2>Why we started</h2>
+<p>I had spent time doing security research and reporting vulnerabilities to companies. A surprisingly large part of the work was repetitive: keeping track of scan results, switching between tools, connecting findings and writing reports. When LLMs became useful enough to reason over tool output, we started Pinewheel in 2023 to see how much of that workflow we could automate.</p>
+<p>The first product was a chat-based copilot with a cloud terminal and a report editor. The goal was to make an authorized security assessment easier to run and easier to document, while leaving the tester in control of scope and final findings.</p>
+<figure><div class="media"><img src="assets/copilot.jpg" alt="Early Pinewheel dashboard showing the copilot and editable report side by side" loading="lazy"></div><figcaption>Original product mockup from the Pinewheel website.</figcaption></figure>
+
+<h2>From a chatbot to an agent system</h2>
+<p>We moved towards a Python service with LangGraph orchestration. A supervisor routed work to specialist agents, and results came back into a shared session. The UI exposed task progress, a terminal, browser interaction, and editable reporting. The later implementation used GPT-4.1 for reconnaissance and fuzzing, o4-mini for the supervisor and answer agent, and GPT-4.1-mini for summarization. We also integrated several other OpenAI and Azure-hosted model options.</p>
+<figure><div class="diagram" role="img" aria-label="Simplified architecture showing a user workspace, model orchestration, agent services and session memory">
+<div class="node accent"><strong>Pinewheel workspace</strong><span>Chat · evidence · reports</span></div><div class="connector">↓</div>
+<div class="node"><strong>Supervisor</strong><span>Model orchestration</span></div><div class="connector">↓</div>
+<div class="triplet"><div class="node"><strong>Specialist agents</strong><span>Task execution</span></div><div class="node"><strong>Session context</strong><span>Findings &amp; memory</span></div><div class="node"><strong>Answer agent</strong><span>Review &amp; reporting</span></div></div></div><figcaption>High-level reconstruction of the agent workflow.</figcaption></figure>
+
+<figure><div class="media"><img src="assets/report.jpg" alt="Pinewheel report editor with scan details" loading="lazy"></div><figcaption>The report editing interface from the early product materials.</figcaption></figure><h2>Memory turned out to be the hard part</h2>
+<p>Our early 2023 experiments used vector retrieval and conversation memory. In 2025 we tried extracting facts and relationships into Neo4j with a custom Graph RAG pipeline, then integrated Graphiti to represent evolving facts across a session. Graphs were useful for representing relationships, but building and retrieving them took work and could introduce more context than an agent needed.</p>
+<p>We explored three rolling-summary strategies stored in MongoDB: prose, graph-like summaries and a hybrid of the two. In one representative episode, hybrid summarization reduced a 4,494-token input to 1,094 tokens (76% fewer tokens). That is a compression measurement, and says nothing by itself about answer quality. We also worked on reducing the delay caused by updating memory after a task.</p>
+<figure><div class="chart"><div class="eyebrow">One session-memory experiment · tokens</div>
+<div class="barline"><span>Original episode</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">4,494</span></div>
+<div class="barline"><span>Prose summary</span><div class="track"><div class="fill" style="width:46.573%"></div></div><span class="value">2,093</span></div>
+<div class="barline"><span>Graph summary</span><div class="track"><div class="fill" style="width:95.171%"></div></div><span class="value">4,277</span></div>
+<div class="barline"><strong>Hybrid summary</strong><div class="track"><div class="fill highlight" style="width:24.343%"></div></div><strong class="value">1,094</strong></div>
+</div><figcaption>Historical internal token measurements from the summary-module comparison. Single episode, not a benchmark average.</figcaption></figure>
+
+<h2>Infrastructure grew with the product</h2>
+<p>We started with a cloud-hosted prototype, including an early serverless and ECS design. As agent tasks became longer and more stateful, we migrated to AWS EKS in April 2025. We separated the Python session runner from the Node.js terminal service, queued work with SQS, streamed progress over WebSockets and introduced autoscaling and observability with Karpenter, Prometheus and Grafana. Keeping execution separate from the UI made the system easier to operate and gave us room for long-running tasks.</p>
+
+<figure><div class="diagram" role="img" aria-label="Simplified infrastructure architecture from web workspace to queued session runners, terminal containers and persistent stores">
+<div class="node accent"><strong>Web workspace</strong><span>Next.js</span></div><div class="connector">↓</div>
+<div class="node"><strong>API &amp; messaging</strong><span>SQS · WebSockets</span></div><div class="connector">↓</div>
+<div class="triplet"><div class="node"><strong>Session runner</strong><span>Python · EKS</span></div><div class="node"><strong>Terminal service</strong><span>Node.js · containers</span></div><div class="node"><strong>Persistent state</strong><span>MongoDB · Postgres · retrieval</span></div></div>
+<div class="node"><strong>Observability and autoscaling</strong><span>Prometheus · Grafana · Karpenter</span></div>
+</div><figcaption>Later AWS architecture. Simplified to show the service boundaries.</figcaption></figure>
+<h2>How we measured progress</h2>
+<p>We moved beyond anecdotal demos by building conversational test datasets from security labs and integrating LangSmith to track evaluation runs. We also created our own controlled lab environments to test against known expected outcomes. By June 2026, the separate Pinewheel Bench repository contained 15 reproducible Docker targets with resettable state and independently verifiable outcomes.</p>
+<div class="statgrid"><div class="stat"><strong>15</strong><span>Historical task-quality ratings</span></div><div class="stat"><strong>6.1/10</strong><span>Mean task-quality rating</span></div><div class="stat"><strong>15</strong><span>Later benchmark environments</span></div></div>
+<p>In one early internal evaluation against our own site, the strongest information-gathering task scored 8.5/10 and took about a minute. JavaScript analysis scored 3/10. The 15 recorded ratings averaged 6.1/10. These were qualitative task scores from one review, not a vulnerability-discovery rate or a standardized benchmark pass rate. The separate 15-environment harness made it possible to measure outcomes more rigorously. The archived notes do not record an aggregate solve rate for the later suite.</p>
+
+<h2>What the pilot taught us</h2>
+<p>We ran a private beta with 15 security professionals and spoke to prospective customers. We were building for people who spent hours collecting evidence, repeating tests and turning results into client-ready reports. The product needed to fit that existing workflow. The testing records also made the trade-offs very clear: useful summaries and recommendations could coexist with incomplete evidence, repetitive responses and slow or stalled browser tasks.</p>
+<p>The big lesson was that trust comes from showing the evidence, retaining context, and being explicit about what was actually tested. Those are still the things I think matter most when building agents for security work.</p>
+<div class="separator"></div><p class="footnote">An engineering retrospective based on the project's development history and contemporaneous evaluation notes. Screenshots and the walkthrough are original Pinewheel product materials. The architecture diagram is a simplified reconstruction.</p>
+<p><a href="/#blog">← All posts</a></p>
+</article></main>
+<footer><span>© 2026 Devesh Shah</span><a href="/">Portfolio</a></footer>
+</body></html>
