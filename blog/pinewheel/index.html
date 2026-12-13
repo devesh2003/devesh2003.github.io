@@ -3,7 +3,30 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building Pinewheel — Devesh Shah</title>
-<meta name="description" content="Lessons from building Pinewheel's AI-powered security testing copilot.">
+<meta name="description" content="Devesh Shah explains how Pinewheel Labs built and evaluated an AI copilot for security teams, from the first prototype to agent memory and workflow design.">
+<link rel="canonical" href="https://devesh2003.github.io/blog/pinewheel/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building Pinewheel — Devesh Shah">
+<meta property="og:description" content="Devesh Shah explains how Pinewheel Labs built and evaluated an AI copilot for security teams, from the first prototype to agent memory and workflow design.">
+<meta property="og:url" content="https://devesh2003.github.io/blog/pinewheel/">
+<meta property="og:image" content="https://devesh2003.github.io/blog/pinewheel/assets/workspace-2025.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building Pinewheel",
+  "description": "Devesh Shah explains how Pinewheel Labs built and evaluated an AI copilot for security teams, from the first prototype to agent memory and workflow design.",
+  "mainEntityOfPage": "https://devesh2003.github.io/blog/pinewheel/",
+  "image": "https://devesh2003.github.io/blog/pinewheel/assets/workspace-2025.jpg",
+  "author": {
+    "@type": "Person",
+    "@id": "https://devesh2003.github.io/#devesh-shah",
+    "name": "Devesh Shah",
+    "url": "https://devesh2003.github.io/"
+  },
+  "datePublished": "2026-12-12T19:19:39Z"
+}
+</script>
 <style>
 *{box-sizing:border-box}:root{--ink:#20211e;--muted:#595a55;--paper:#faf9f5;--line:#dadad2;--accent:#bd420e}body{margin:0 auto;width:min(1080px,88%);background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--accent)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);height:88px}nav{display:flex;gap:24px;font-size:15px}.logo{font:bold 30px Georgia,serif;letter-spacing:-3px}.logo b{color:var(--accent)}article{max-width:740px;margin:58px auto 80px}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.12}h1{font-size:clamp(48px,7vw,78px);margin:14px 0 20px}h2{font-size:34px;margin:45px 0 12px}p{margin:0 0 15px}article p{font-size:17px}article .lead{font-size:21px;line-height:1.45;color:var(--muted);letter-spacing:-.02em}.eyebrow,.meta{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:.08em;text-transform:uppercase}.meta{margin-top:22px}.meta a{border-bottom:1px solid var(--line)}figure{margin:28px 0}figcaption{font-size:13px;color:var(--muted);margin-top:9px}video,img{width:100%;display:block;border-radius:10px}video{aspect-ratio:16/9;background:#151617}figure .media{border:1px solid var(--line);border-radius:12px;background:#f0efe9;padding:12px}.diagram{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;background:#f3f2ed}.triplet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.node{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;text-align:center}.node strong{display:block;font-size:15px;line-height:1.35}.node span{display:block;font-size:12px;color:var(--muted);margin-top:4px}.accent{border-color:#d97a50;background:#fbebe0}.connector{text-align:center;font-size:17px;color:var(--muted);line-height:1}.chart{border:1px solid var(--line);padding:20px;border-radius:12px;margin:24px 0}.barline{display:grid;grid-template-columns:132px 1fr 60px;gap:12px;align-items:center;margin:12px 0;font-size:13px}.track{background:#e8e5df;border-radius:4px;height:12px}.fill{height:100%;background:#9a9c93;border-radius:4px}.fill.highlight{background:#e74c19}.value{text-align:right;font-variant-numeric:tabular-nums}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:16px 14px}.stat strong{display:block;font:38px/1.1 Georgia,serif;letter-spacing:-.05em}.stat span{font-size:13px;color:var(--muted);display:block;margin-top:8px}.footnote{font-size:13px!important;color:var(--muted)}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photo-grid img{height:100%;object-fit:contain}.separator{height:1px;background:var(--line);margin:30px 0}footer{border:0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}@media(max-width:650px){header{height:70px}nav{gap:15px;font-size:14px}article{margin:35px 0 55px}h2{font-size:30px}article p{font-size:16px}.statgrid{gap:6px}.stat{padding:12px 8px}.stat strong{font-size:28px}.stat span{font-size:12px}.diagram{padding:10px}.triplet{gap:5px}.node{padding:9px 5px}.node strong{font-size:12px}.node span{font-size:11px}.barline{grid-template-columns:99px 1fr 46px;gap:6px}.photo-grid{grid-template-columns:1fr}}
 </style>
