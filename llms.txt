@@ -1,0 +1,21 @@
+# Devesh Shah
+
+> Devesh Shah is a software engineer at D. E. Shaw (Member, Tech) and the founder and CEO of Pinewheel Labs. He builds AI tools for security teams, researchers, and creators. He studied Computer Science and Artificial Intelligence (B.Tech) at Plaksha University and was previously a software engineering intern at Arcesium.
+
+This is his personal site. It lists his selected work, writing and experience.
+
+## Pages
+
+- [Home](https://devesh2003.github.io/): profile, selected work, blog and experience
+- [Building Pinewheel](https://devesh2003.github.io/blog/pinewheel/): what Pinewheel Labs learned building an AI copilot for penetration testers, from the first prototype in 2023 to agent memory, evaluation and customer discovery (December 2026)
+
+## Selected work
+
+- [OpenHigs](https://github.com/devesh2003/openhigs): a self-hosted AI video studio that turns a brief and reference images into a shot list, rendered takes, and an editable cut
+- [DSC Core](https://github.com/ds-capital-group/dsc-core): a Python interface for market data across providers that tracks when each observation became available, so backtests only use information known at the time
+- [Pentest Copilot](https://pinewheel.ai/): built at Pinewheel Labs; helps security teams turn assessment evidence into prioritized findings and editable reports
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/shah-devesh/)
+- [GitHub](https://github.com/devesh2003)
