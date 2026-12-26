@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERC3JSB132"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ERC3JSB132');</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinoyard: a self-hosted Higgsfield alternative on MiniMax H3</title>
+<meta name="description" content="How I built a self-hosted AI video studio on MiniMax H3, how its pipeline works, and why a 10-second take costs about $0.55 instead of $3.44 on Higgsfield.">
+<link rel="canonical" href="https://devesh2003.github.io/blog/kinoyard/">
+<meta name="author" content="Devesh Shah">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why I built Kinoyard, a self-hosted Higgsfield alternative">
+<meta property="og:description" content="How I built a self-hosted AI video studio on MiniMax H3, how its pipeline works, and why a 10-second take costs about $0.55 instead of $3.44 on Higgsfield.">
+<meta property="og:url" content="https://devesh2003.github.io/blog/kinoyard/">
+<meta property="og:image" content="https://devesh2003.github.io/blog/kinoyard/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kinoyard Cinema Studio with a reference library, a forest road shot, film controls and a timeline">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="og:site_name" content="Devesh Shah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why I built Kinoyard, a self-hosted Higgsfield alternative">
+<meta name="twitter:description" content="How I built a self-hosted AI video studio on MiniMax H3, how its pipeline works, and why a 10-second take costs about $0.55 instead of $3.44 on Higgsfield.">
+<meta name="twitter:image" content="https://devesh2003.github.io/blog/kinoyard/assets/share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why I built Kinoyard, a self-hosted Higgsfield alternative",
+  "description": "How I built a self-hosted AI video studio on MiniMax H3, how its pipeline works, and why a 10-second take costs about $0.55 instead of $3.44 on Higgsfield.",
+  "mainEntityOfPage": "https://devesh2003.github.io/blog/kinoyard/",
+  "image": ["https://devesh2003.github.io/blog/kinoyard/assets/share.jpg", "https://devesh2003.github.io/blog/kinoyard/assets/cinema-studio.jpg"],
+  "author": {
+    "@type": "Person",
+    "@id": "https://devesh2003.github.io/#devesh-shah",
+    "name": "Devesh Shah",
+    "url": "https://devesh2003.github.io/"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "en",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Kinoyard",
+    "description": "A self-hosted AI video studio that plans scenes shot by shot and renders them with MiniMax H3 on your own GPU.",
+    "codeRepository": "https://github.com/devesh2003/kinoyard",
+    "programmingLanguage": ["Python", "TypeScript"],
+    "author": { "@id": "https://devesh2003.github.io/#devesh-shah" }
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#20211e;--muted:#595a55;--paper:#faf9f5;--line:#dadad2;--accent:#bd420e}body{margin:0 auto;width:min(1080px,88%);background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--accent)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);height:88px}nav{display:flex;gap:24px;font-size:15px}.logo{font:bold 30px Georgia,serif;letter-spacing:-3px}.logo b{color:var(--accent)}article{max-width:740px;margin:58px auto 80px}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.12}h1{font-size:clamp(48px,7vw,78px);margin:14px 0 20px}h2{font-size:34px;margin:45px 0 12px}p{margin:0 0 15px}article p{font-size:17px}article .lead{font-size:21px;line-height:1.45;color:var(--muted);letter-spacing:-.02em}.eyebrow,.meta{color:var(--muted);font-size:13px}.eyebrow{letter-spacing:.08em;text-transform:uppercase}.meta{margin-top:22px}.meta a{border-bottom:1px solid var(--line)}figure{margin:28px 0}figcaption{font-size:13px;color:var(--muted);margin-top:9px}video,img{width:100%;display:block;border-radius:10px}video{aspect-ratio:16/9;background:#151617}figure .media{border:1px solid var(--line);border-radius:12px;background:#f0efe9;padding:12px}.diagram{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;background:#f3f2ed}.triplet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.node{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;text-align:center}.node strong{display:block;font-size:15px;line-height:1.35}.node span{display:block;font-size:12px;color:var(--muted);margin-top:4px}.accent{border-color:#d97a50;background:#fbebe0}.connector{text-align:center;font-size:17px;color:var(--muted);line-height:1}.chart{border:1px solid var(--line);padding:20px;border-radius:12px;margin:24px 0}.barline{display:grid;grid-template-columns:132px 1fr 60px;gap:12px;align-items:center;margin:12px 0;font-size:13px}.track{background:#e8e5df;border-radius:4px;height:12px}.fill{height:100%;background:#9a9c93;border-radius:4px}.fill.highlight{background:#e74c19}.value{text-align:right;font-variant-numeric:tabular-nums}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:16px 14px}.stat strong{display:block;font:38px/1.1 Georgia,serif;letter-spacing:-.05em}.stat span{font-size:13px;color:var(--muted);display:block;margin-top:8px}.footnote{font-size:13px!important;color:var(--muted)}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photo-grid img{height:100%;object-fit:contain}.separator{height:1px;background:var(--line);margin:30px 0}footer{border:0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}@media(max-width:650px){header{height:70px}nav{gap:15px;font-size:14px}article{margin:35px 0 55px}h2{font-size:30px}article p{font-size:16px}.statgrid{gap:6px}.stat{padding:12px 8px}.stat strong{font-size:28px}.stat span{font-size:12px}.diagram{padding:10px}.triplet{gap:5px}.node{padding:9px 5px}.node strong{font-size:12px}.node span{font-size:11px}.barline{grid-template-columns:99px 1fr 46px;gap:6px}.photo-grid{grid-template-columns:1fr}}
+.facts{margin:0 0 22px;border-top:1px solid var(--line)}.facts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45}.facts dt{color:var(--muted)}.facts dd{margin:0}.lib{display:grid;grid-template-columns:236px 1fr;gap:26px;align-items:start;margin:24px 0 18px}.lib figure{margin:0}.lib ul{margin:0}h3{font:400 24px/1.2 Georgia,serif;letter-spacing:-.03em;margin:34px 0 10px}.stages{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.stages .node{padding:14px 10px}.tag{border:1px solid var(--line);border-radius:8px;padding:9px 8px;font-size:13px;line-height:1.35;text-align:center;background:var(--paper);overflow-wrap:anywhere}.tag b{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-bottom:2px}.tag.shut{background:#e8e5df;border-style:dashed;border-color:#b9b7ad}.tag.mine{border-color:#d97a50;background:#fbebe0}.ask{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin-bottom:12px}.ask>div{border:1px solid var(--line);border-radius:12px;padding:18px}.said{background:var(--paper)}.said p{font:20px/1.4 Georgia,serif!important;margin:12px 0 0}.got{background:#f3f2ed}.got dl{display:grid;grid-template-columns:62px 1fr;gap:9px 12px;margin:12px 0 0;font-size:14px;line-height:1.45}.got dt{color:var(--accent)}.got dd{margin:0}.vs{display:grid;grid-template-columns:1fr 1fr;font-size:13px;color:var(--muted);margin:18px 0 6px}.clip{position:relative}.clip video{aspect-ratio:1280/310;height:auto;object-fit:cover;object-position:top}.clip button{position:absolute;right:10px;bottom:10px;border:0;border-radius:20px;padding:5px 12px;font:12px Arial,sans-serif;background:rgba(250,249,245,.88);color:var(--ink);cursor:pointer}.clip button:focus-visible{outline:2px solid #fff}figure img{height:auto}.value{white-space:nowrap}.flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.flow .node{padding:12px 6px;display:flex;flex-direction:column;justify-content:center}.flow .node strong{font-size:14px}.barline.wide{grid-template-columns:190px 1fr 60px}article ul,article ol{margin:0 0 18px;padding-left:20px}article li{font-size:17px;margin-bottom:9px}article p a,figcaption a{border-bottom:1px solid var(--line)}code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:#efede6;border-radius:4px;padding:1px 5px}@media(max-width:650px){.facts div{grid-template-columns:112px 1fr;gap:12px;font-size:15px}.lib{grid-template-columns:1fr;gap:18px}.lib .media{max-width:264px;margin:0 auto}.ask{grid-template-columns:1fr}.stages{gap:6px}.stages .node{padding:10px 5px}.tag{font-size:11.5px;padding:7px 4px}.tag b{font-size:10px}.flow{grid-template-columns:1fr}.flow .node{padding:9px}.flow .node strong{font-size:14px}article li{font-size:16px}.barline{grid-template-columns:92px 1fr 54px}.barline.wide{grid-template-columns:120px 1fr 46px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/" aria-label="Devesh Shah home">DS<b>.</b></a><nav><a href="/#work">Work</a><a href="/#blog">Blog</a><a href="/#experience">Experience</a></nav></header>
+<main><article>
+<div class="eyebrow">Side project · Kinoyard</div>
+<h1>Why I built Kinoyard, a <span style="white-space:nowrap">self-hosted</span> Higgsfield alternative</h1>
+<p class="lead">I wanted to make cinematic ad shots without watching a credit counter. So I built a video studio I could host myself.</p>
+<div class="meta"><a href="/">Devesh Shah</a> · <time datetime="2026-12-26">26 December 2026</time> · 7 min read · <a href="https://github.com/devesh2003/kinoyard">Code on GitHub</a></div>
+<figure><div class="media"><img src="assets/cinema-studio.jpg" width="1800" height="1168" alt="Cinema Studio with a reference library on the left, a forest road shot in the middle, film controls on the right and a three-clip timeline below"></div><figcaption>Kinoyard’s Cinema Studio, running the demo project. The car stills are sample images, not renders from the model.</figcaption></figure>
+
+<p>Kinoyard is a self-hosted AI video studio. You plan a scene shot by shot, choose the camera, lens and look, and it renders the clips on your own GPU with MiniMax H3, an open-weight video model. I built it as my alternative to Higgsfield’s Cinema Studio.</p>
+
+<h2>The problem: you pay for every retry</h2>
+<p>I started on Higgsfield. The idea is great: pick a lens, a camera move and a look, and get something that feels like film. But I didn’t enjoy using it, and it was too expensive to do anything serious.</p>
+<p>AI video takes a lot of retries. What matters isn’t the price of a clip, it’s the price of a clip times every take you throw away. At <a href="https://geo.higgsfield.ai/higgsfield-ai-pricing-guide">Higgsfield’s list prices</a>, a 10-second 720p clip in Cinema Studio costs about $3.44. A 30-second ad with three shots and four takes of each is already around $41, before you change your mind about anything.</p>
+<figure><div class="chart"><div class="eyebrow">One 10-second take · US dollars</div>
+<div class="barline wide"><span>Higgsfield Cinema Studio 4.0</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="value">$3.44</span></div>
+<div class="barline wide"><strong>Kinoyard, rented H100</strong><div class="track"><div class="fill highlight" style="width:16.0%"></div></div><strong class="value">$0.55</strong></div>
+</div><figcaption>Higgsfield: 70 credits on the Plus plan, billed monthly, December 2026. Annual plans are cheaper. Kinoyard: the studio’s own estimate of about 7 minutes per clip at 768p, with one H100 rented at $4.89 an hour. It leaves out setup, idle time and upscaling, and the two use different models, so this compares cost, not quality.</figcaption></figure>
+<p>The catch is that a rented GPU costs the same when it’s doing nothing. This works when you batch your renders and shut the machine down afterwards.</p>
+
+<h2>Why not just run an open video model?</h2>
+<p>The obvious fix is to download an open video model and run it yourself. The results are rarely as good, because the model is only the middle of the pipeline.</p>
+<p>I can’t see inside Higgsfield. But MiniMax, whose H3 model I use, is <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">open about its own setup</a>. There are three stages, and it only released the middle one.</p>
+<figure><div class="diagram stages" role="img" aria-label="Three stages. One, the brief: MiniMax's Context-IR is hosted only, Kinoyard uses OpenH3-IR. Two, the video: H3 at 768p is open, Kinoyard uses the same model. Three, the finish: MiniMax's Regenerate-2K is hosted only, Kinoyard uses Open-H3-Regenerate-2K-IC.">
+<div class="node"><strong>1. Brief</strong><span>Turns your request into directions the model understands</span></div>
+<div class="node"><strong>2. Video</strong><span>Generates the clip at 768p</span></div>
+<div class="node"><strong>3. Finish</strong><span>Redraws the clip in 2K</span></div>
+<div class="tag shut"><b>Hosted only</b>H3-Context-IR</div>
+<div class="tag"><b>Open weights</b>MiniMax H3</div>
+<div class="tag shut"><b>Hosted only</b>H3-Regenerate-2K</div>
+<div class="tag mine"><b>Kinoyard uses</b>OpenH3-IR</div>
+<div class="tag mine"><b>Kinoyard uses</b>MiniMax H3</div>
+<div class="tag mine"><b>Kinoyard uses</b>Open-H3-Regenerate-2K-IC</div>
+</div><figcaption>MiniMax’s three stages, and the open replacements Kinoyard plugs into the gaps.</figcaption></figure>
+
+<h3>1. The brief decides the scene</h3>
+<p>MiniMax calls this stage “critical to the quality of the final output”. H3 doesn’t want a sentence. It wants a structured brief: who is in the shot, what the camera does, when to cut, what you hear. Anything you leave out, it has to guess.</p>
+<figure><div class="ask">
+<div class="said"><div class="eyebrow">What you type</div><p>“She walks out onto the wet gantry in the rain and stops when she sees the city below.”</p></div>
+<div class="got"><div class="eyebrow">What the model gets, shortened</div>
+<dl>
+<dt>Subject</dt><dd>The woman in the reference picture. Same hair, jacket and boots in both shots.</dd>
+<dt>Shot 1</dt><dd>Slow tracking shot from behind as she walks away from us.</dd>
+<dt>Shot 2</dt><dd>At 5 seconds, cut to a low close-up. She stops and looks down.</dd>
+<dt>Sound</dt><dd>Rain on metal, her boots, then a faint city hum.</dd>
+<dt>Music</dt><dd>Quiet synths that build as she stops.</dd>
+</dl></div></div>
+<div class="vs"><span>Sent as typed</span><span>Sent as a brief</span></div>
+<div class="clip"><video autoplay muted loop playsinline preload="metadata" poster="assets/brief-before-after.jpg" width="1280" height="356" aria-label="Two clips side by side. Left, the sentence sent as typed. Right, the same request sent as a structured brief."><source src="assets/brief-before-after.mp4" type="video/mp4"></video><button type="button">Pause</button></div>
+<figcaption>Same model, same seed, same reference picture. Only the words changed. On the left she walks towards us, then away, and never really stops. On the right she walks out, and it cuts to her looking down at the city. Clip and <a href="https://github.com/ruashots/open-h3-ir/blob/main/docs/media/off-vs-on.compiled-brief.txt">full brief</a> from <a href="https://github.com/ruashots/open-h3-ir">OpenH3-IR</a>, the project Kinoyard uses for this step (Apache 2.0).</figcaption></figure>
+<figure><div class="chart"><div class="eyebrow">How much direction is in the prompt · out of 100</div>
+<div class="barline wide"><span>Prompt as typed</span><div class="track"><div class="fill" style="width:33.6%"></div></div><span class="value">33.6</span></div>
+<div class="barline wide"><strong>After MiniMax’s brief step</strong><div class="track"><div class="fill highlight" style="width:76.7%"></div></div><strong class="value">76.7</strong></div>
+</div><figcaption>“Directorial creation” score from <a href="https://arxiv.org/abs/2610.11736">PEBench</a>, 500 text-to-video prompts. It rates the prompt, not the finished video, and it tested MiniMax’s own hosted step. The trade-off: the rewritten prompts stuck less closely to the original request, scoring 67 for that against 100.</figcaption></figure>
+
+<h3>2. The model has its own limits</h3>
+<p>H3 has a comfort zone: clips of about 5 to 15 seconds, around 768p, with a limited number of references. Very fast or low-resolution drafts also follow references less closely. Kinoyard starts from sensible settings and warns you when you leave that zone.</p>
+
+<h3>3. The finish adds the detail</h3>
+<p>The open model stops at 768p, which looks soft on a big screen. A normal upscaler stretches the pixels it has. This stage runs the clip through H3 again and redraws it, so skin, fabric and hair get real detail.</p>
+<figure><div class="diagram"><svg viewBox="0 0 640 372" role="img" aria-label="A 1344 by 768 frame drawn to scale inside a 2560 by 1440 frame, which has 3.6 times as many pixels" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto"><rect x="1" y="1" width="638" height="359" rx="6" fill="#fbebe0" stroke="#d97a50" stroke-width="1.5"/><rect x="1" y="168.6" width="335" height="191.4" rx="6" fill="#faf9f5" stroke="#9a9c93" stroke-width="1.5"/><g font-family="Arial,sans-serif" fill="#20211e"><text x="24" y="44" font-size="23" font-weight="700">After the finish: 2560 × 1440</text><text x="24" y="74" font-size="20" fill="#595a55">3.6 times the pixels</text><text x="24" y="212" font-size="23" font-weight="700">Straight from H3</text><text x="24" y="242" font-size="20" fill="#595a55">1344 × 768</text></g></svg></div><figcaption>Drawn to scale. MiniMax’s version is paid and hosted. In a blind test of the open one, viewers preferred it to MiniMax’s <a href="https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/">87% of the time</a>, over 200 votes. Its own authors ran that test, on the release before the one Kinoyard uses.</figcaption></figure>
+<p>So that’s most of what Kinoyard is: the open model, with the two missing stages put back and a proper interface on top.</p>
+
+<h2>What Kinoyard does</h2>
+<p>I used Higgsfield’s Cinema Studio as the reference for the controls, and rebuilt the parts I actually needed.</p>
+<ul>
+<li><strong>Film controls.</strong> Genre, era, camera body, lens, aperture, lighting and palette, plus about 30 camera moves.</li>
+<li><strong>A character library.</strong> Set up a person, product or place once and reuse it in every shot.</li>
+<li><strong>Locked dialogue.</strong> Lines inside <code>@speaks("…")</code> go to the model exactly as written.</li>
+<li><strong>Takes.</strong> Render a few, keep the best, then extend it forwards or backwards.</li>
+<li><strong>A Director agent.</strong> Describe the film in plain language and let it do the first pass. More on that below.</li>
+</ul>
+<figure><div class="media"><img src="assets/shot-list.jpg" width="1600" height="680" alt="A shot list with framing, camera movement and action for three shots, next to the exact prompt compiled for the first clip" loading="lazy"></div><figcaption>Every shot stays editable, and you can read the exact prompt each clip sends to the model.</figcaption></figure>
+
+<h2>The character library: keeping people and products consistent</h2>
+<p>Every clip is generated on its own, so the model doesn’t remember anyone. Without help, the same person can come back in a different jacket. The library gives each one a handle, like <code>@maya</code>, that you use in any prompt.</p>
+<div class="lib"><figure><div class="media"><img src="assets/library.jpg" width="524" height="1208" alt="A library card for a car called trailcar, with a description, identity details, two reference pictures and a pin" loading="lazy"></div><figcaption>One card from the demo library.</figcaption></figure>
+<ul>
+<li><strong>More than people.</strong> It holds characters, products, places, props, styles and movements.</li>
+<li><strong>Describe it once.</strong> Add one to four pictures and it can write the description for you. Every brief then repeats those exact words.</li>
+<li><strong>Give them a voice.</strong> Attach a short sample to set how a character sounds. The words still come from your script.</li>
+<li><strong>Borrow a movement.</strong> Add a dance clip, write <code>@maya does @dance</code>, and she’s swapped into it.</li>
+<li><strong>Only where it belongs.</strong> A shot only gets the references it needs, so your product doesn’t turn up in the wrong scene. Pin something to keep it in every clip.</li>
+</ul></div>
+<p>It’s useful for a mascot that runs through a whole campaign, one product in ten different settings, or a presenter with the same face and voice each time. Just make sure you have permission for any real face or voice you add.</p>
+
+<h2>How the pipeline works</h2>
+<figure><div class="diagram flow" role="img" aria-label="Five steps: prompt and references, plan shots, compile clips, render takes, then upscale and stitch">
+<div class="node"><strong>Prompt</strong><span>plus references</span></div>
+<div class="node"><strong>Plan</strong><span>LLM writes the shot list</span></div>
+<div class="node"><strong>Compile</strong><span>shots become clips</span></div>
+<div class="node accent"><strong>Render</strong><span>MiniMax H3 on your GPU</span></div>
+<div class="node"><strong>Finish</strong><span>pick, upscale, stitch</span></div>
+</div><figcaption>From one prompt to a finished cut. You can stop and edit at any step.</figcaption></figure>
+<p>The interesting part is the compile step. Because H3 works best on short clips, a longer scene has to be split. The compiler cuts at shot boundaries, picks the references each clip needs, and repeats the same description of each subject in every prompt. That does a lot to keep a product looking like the same product from shot to shot.</p>
+<figure><div class="chart"><div class="eyebrow">Estimated render time per take · one H100</div>
+<div class="barline"><span>5-second clip</span><div class="track"><div class="fill" style="width:20.5%"></div></div><span class="value">2.7 min</span></div>
+<div class="barline"><span>8-second clip</span><div class="track"><div class="fill" style="width:36.5%"></div></div><span class="value">4.7 min</span></div>
+<div class="barline"><strong>10-second clip</strong><div class="track"><div class="fill highlight" style="width:52.0%"></div></div><strong class="value">6.8 min</strong></div>
+<div class="barline"><span>15-second clip</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="value">13.0 min</span></div>
+</div><figcaption>768p, standard quality, from the formula the studio uses for its own estimates. A 15-second clip takes almost five times as long as a 5-second one, so the planner aims for about 10 seconds.</figcaption></figure>
+
+<h2>The Director: an agent that runs the studio</h2>
+<p>The controls are great when you know exactly what you want. When you don’t, you can hand the brief to the Director, an agent that runs the studio for you. Say you type this:</p>
+<figure><div class="media"><img src="assets/director.jpg" width="798" height="922" alt="The Director panel with a plain-language brief about a lighthouse keeper, a 45-minute GPU budget and a Start button" loading="lazy" style="width:min(100%,400px);margin:0 auto"></div><figcaption>The Director panel. The model list is empty because this is the demo, which has no live models.</figcaption></figure>
+<p>There are no reference photos here, so the hard part is keeping him the same man in every shot. The Director is set up to handle that like this:</p>
+<ol>
+<li>Write a precise description of the keeper and save him as a reusable character.</li>
+<li>Split the brief into timed shots, in 9:16 because you said Reels.</li>
+<li>Render the clip that shows him most clearly, then grab a clean frame of his face and coat.</li>
+<li>Use that frame as his reference picture for every other clip.</li>
+<li>Look at the drafts, fix the weakest clips and cuts, and stitch a first version.</li>
+</ol>
+<p>A few things make it usable in practice:</p>
+<ul>
+<li><strong>It checks its own work.</strong> It looks at frames from each take, compares both sides of every cut, transcribes the dialogue to catch missing lines and scores the result.</li>
+<li><strong>It makes small fixes.</strong> “Clip 1 and 2 don’t match at the cut; fix it” is a perfectly good brief. It changes what’s wrong instead of starting over.</li>
+<li><strong>It works to a budget.</strong> The default is 45 GPU minutes, 12 renders and 6 rounds of review. That’s about $3.70 of H100 time.</li>
+<li><strong>It asks before spending more.</strong> It sticks to quick drafts, and needs your approval for full-quality renders, upscales or deleting anything.</li>
+<li><strong>It stays in its project.</strong> A run can only touch the project you started it in.</li>
+</ul>
+<p>It isn’t magic. Small faces still drift, and drafts often garble on-screen text, so treat its cut as a starting point.</p>
+
+<h2>Local or cloud models</h2>
+<p>By default, a local Qwen model plans the shots and writes the prompts, so nothing has to leave your machine. If you’d rather use a bigger model for that part, you can connect GPT, Kimi or DeepSeek through Azure, or Gemini. The Director works with the local model or any of the three on Azure. The video itself always renders on your own GPU.</p>
+
+<h2>What we use it for</h2>
+<p>Mostly cinematic shots for ads. It’s also handy for product videos, vertical clips for social, storyboards and pitch films, and for trying an idea ten different ways before anyone books a real shoot.</p>
+<figure><div class="media"><img src="assets/generator.jpg" width="1600" height="1016" alt="The Generator with a prompt, reference uploads, duration, aspect ratio and quality settings, and a gallery of clips" loading="lazy"></div><figcaption>For a single shot, the Generator skips the timeline: prompt, references, render.</figcaption></figure>
+
+<h2>Before you try it: GPU, disk and licence</h2>
+<dl class="facts">
+<div><dt>Video model</dt><dd>MiniMax H3, open weights</dd></div>
+<div><dt>Output</dt><dd>5 to 15 second clips at 768p, then an optional 2K pass</dd></div>
+<div><dt>GPU</dt><dd>One H100 with 80 GB is what I use</dd></div>
+<div><dt>Disk</dt><dd>About 275 GB</dd></div>
+<div><dt>10-second take</dt><dd>About 7 minutes, or $0.55 at $4.89 an hour</dd></div>
+</dl>
+<p>This isn’t a laptop app. Long scenes still need a human eye for continuity. H3 also has <a href="https://github.com/MiniMax-AI/MiniMax-H3#license">its own licence</a>, which currently doesn’t cover running it in the US, EU, UK or South Korea, so read that before using it for client work.</p>
+<p>If you just want to look around, the <a href="https://github.com/devesh2003/kinoyard#try-the-browser-demo">browser demo</a> needs no GPU and no API keys. The code is on <a href="https://github.com/devesh2003/kinoyard">GitHub</a>.</p>
+<div class="separator"></div><p class="footnote">Kinoyard was called OpenHigs until December 2026. It’s an independent project and isn’t affiliated with Higgsfield or MiniMax. Powered by MiniMax H3.</p>
+<p><a href="/#blog">← All posts</a></p>
+<script>
+(()=>{const v=document.querySelector('.clip video'),b=document.querySelector('.clip button');
+const label=()=>b.textContent=v.paused?'Play':'Pause';
+b.onclick=()=>v.paused?v.play():v.pause();
+v.onplay=v.onpause=label;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause();}
+label();})();
+</script>
+</article></main>
+<footer><span>© 2026 Devesh Shah</span><a href="/">Portfolio</a></footer>
+</body></html>
