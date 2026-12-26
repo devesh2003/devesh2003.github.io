@@ -11,7 +11,7 @@ This is his personal site. It lists his selected work, writing and experience.
 
 ## Selected work
 
-- [OpenHigs](https://github.com/devesh2003/openhigs): a self-hosted AI video studio that turns a brief and reference images into a shot list, rendered takes, and an editable cut
+- [Kinoyard](https://github.com/devesh2003/kinoyard): a self-hosted AI video studio that turns a brief and reference images into a shot list, rendered takes, and an editable cut
 - [DSC Core](https://github.com/ds-capital-group/dsc-core): a Python interface for market data across providers that tracks when each observation became available, so backtests only use information known at the time
 - [Pentest Copilot](https://pinewheel.ai/): built at Pinewheel Labs; helps security teams turn assessment evidence into prioritized findings and editable reports
 
