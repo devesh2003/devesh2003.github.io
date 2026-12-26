@@ -1,6 +1,6 @@
 # Devesh Shah
 
-> Devesh Shah is a software engineer at D. E. Shaw (Member, Tech) and the founder and CEO of Pinewheel Labs. He builds AI tools for security teams, researchers, and creators. He studied Computer Science and Artificial Intelligence (B.Tech) at Plaksha University and was previously a software engineering intern at Arcesium.
+> Devesh Shah is a software engineer at D. E. Shaw (Senior Member, Tech) and the founder and CEO of Pinewheel Labs. He builds AI tools for security teams, researchers, and creators. He studied Computer Science and Artificial Intelligence (B.Tech) at Plaksha University and was previously a software engineering intern at Arcesium.
 
 This is his personal site. It lists his selected work, writing and experience.
 
