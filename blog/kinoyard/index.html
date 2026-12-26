@@ -243,7 +243,7 @@ x=clamp(x,-mx,mx);y=clamp(y,-my,my);im.style.transition=ease&&!calm?'transform .
 im.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
 out.textContent=Math.round(s*100)+'%';minus.setAttribute('aria-disabled',s<=1);plus.setAttribute('aria-disabled',s>=MAX);d.classList.toggle('in',s>1);}
 function zoom(to,cx=innerWidth/2,cy=innerHeight/2,ease=true){to=clamp(to,1,MAX);const px=cx-innerWidth/2,py=cy-innerHeight/2,k=to/s;x=px-(px-x)*k;y=py-(py-y)*k;s=to;if(s===1)x=y=0;draw(ease);}
-function fit(){const a=from.naturalWidth/from.naturalHeight,vw=innerWidth-(innerWidth>650?64:16),vh=innerHeight-150;
+function fit(){const a=from.getAttribute('width')/from.getAttribute('height'),vw=innerWidth-(innerWidth>650?64:16),vh=innerHeight-150;
 w=Math.min(vw,vh*a,1800);h=w/a;im.style.width=w+'px';im.style.height=h+'px';draw();}
 const thumb=()=>{const r=from.getBoundingClientRect();return{transform:`translate(-50%,-50%) translate(${r.x+r.width/2-innerWidth/2}px,${r.y+r.height/2-innerHeight/2}px) scale(${r.width/w})`};};
 function open(el){from=el;s=1;x=y=0;im.src=el.currentSrc||el.src;im.alt=el.alt;
