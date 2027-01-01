@@ -9,6 +9,7 @@ This is his personal site. It lists his selected work, writing and experience.
 - [Home](https://devesh2003.github.io/): profile, selected work, blog and experience
 - [Building Pinewheel](https://devesh2003.github.io/blog/pinewheel/): what Pinewheel Labs learned building an AI copilot for penetration testers, from the first prototype in 2023 to agent memory, evaluation and customer discovery (December 2026)
 - [Why I built Kinoyard, a self-hosted Higgsfield alternative](https://devesh2003.github.io/blog/kinoyard/): how the studio plans and renders cinematic shots with MiniMax H3 on your own GPU, what a clip costs, and the hardware it needs (December 2026)
+- [Teaching open models frontier level weight space programming: part 1](https://devesh2003.github.io/blog/weight-space-programming-part-1/): teaching Qwen4-35B-A3B to repair broken neural networks by editing their weights, with three rounds of supervised fine-tuning and two of reinforcement learning (January 2027)
 
 ## Selected work
 
